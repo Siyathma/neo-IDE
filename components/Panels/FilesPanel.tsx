@@ -12,12 +12,13 @@ import {
   deleteFile as fsDelete,
   renameFile as fsRename,
 } from "@/lib/files";
+import { downloadAll } from "@/lib/zipAll";
 import { constants } from "buffer";
 
 const DEFAULT_CODE = 'print("Hello Neo!")\n';
 
 export default function FilesPanel() {
-  const { fileName, setFileName, setCode, markDirty, setSidebarOpen } =
+  const { fileName, dirty, setFileName, setCode, markDirty, setSidebarOpen } =
     useEditorState();
 
   const [files, setFiles] = React.useState<string[]>(() => listFiles());
@@ -36,8 +37,11 @@ export default function FilesPanel() {
   };
 
   const createFile = (name: string) => {
-    let base = (newName || "new_file.py").trim();
-    if (!base.toLowerCase().endsWith(".py")) base += ".py";
+    let base = (newName || "new_file").trim();
+    // Add .py extension if not present (sanitizePyName will handle it, but we check here too)
+    if (!base.toLowerCase().endsWith(".py")) {
+      base += ".py";
+    }
 
     //ensure unique
     let candidate = base;
@@ -62,6 +66,11 @@ export default function FilesPanel() {
     fsDelete(name);
     const next = listFiles();
     setFiles(next);
+
+    if (name === fileName && dirty) {
+      const ok = confirm("Unsaved changes will be lost. Delete anyway?");
+      if (!ok) return;
+    }
 
     if (deletingActive) {
       // open first available file after deletion
@@ -129,18 +138,18 @@ export default function FilesPanel() {
       {/* Create / Import */}
       <div className="flex gap-2">
         <input
-          className="w-full border bg-transparent px-2 py-1"
+          className="w-full border border-gray-300 bg-white px-2 py-1 rounded text-gray-700 placeholder-gray-400"
           placeholder="New file name (e.g., utils.py)"
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
         />
         <button
-          className="border px-3 py-1 hover:bg-white/10"
+          className="border border-gray-300 px-3 py-1 hover:bg-gray-50 text-gray-700 rounded"
           onClick={() => createFile(newName)}
         >
           New
         </button>
-        <label className="cursor-pointer border px-3 py-1 hover:bg-white/10">
+        <label className="cursor-pointer border border-gray-300 px-3 py-1 hover:bg-gray-50 text-gray-700 rounded">
           Import
           <input
             type="file"
@@ -151,17 +160,17 @@ export default function FilesPanel() {
         </label>
       </div>
 
-      <div className="text-xs uppercase text-zinc-400">Files</div>
+      <div className="text-xs uppercase text-gray-500 font-semibold">Files</div>
 
       <div className="space-y-2">
         {files.map((name) => (
           <div
             key={name}
-            className="flex items-center justify-between rounded border px-3 py-2"
+            className="flex items-center justify-between rounded border border-gray-200 px-3 py-2 bg-white hover:bg-gray-50"
           >
             <div>
               <div
-                className={`font-mono ${
+                className={`font-mono text-gray-700 ${
                   name === fileName ? "font-semibold" : ""
                 }`}
               >
@@ -170,34 +179,41 @@ export default function FilesPanel() {
             </div>
             <div className="flex gap-2">
               <button
-                className="border px-2 py-1 text-sm hover:bg-white/10"
+                className="border border-gray-300 px-2 py-1 text-sm hover:bg-gray-100 text-gray-700 rounded"
                 onClick={() => openFile(name)}
               >
                 Open
               </button>
               <button
-                className="border px-2 py-1 text-sm hover:bg-white/10"
+                className="border border-gray-300 px-2 py-1 text-sm hover:bg-gray-100 text-gray-700 rounded"
                 onClick={() => doRename(name)}
               >
                 Rename
               </button>
               <button
-                className="border px-2 py-1 text-sm hover:bg-white/10"
+                className="border border-gray-300 px-2 py-1 text-sm hover:bg-gray-100 text-gray-700 rounded"
                 onClick={() => doExport(name)}
               >
                 Export
               </button>
               <button
-                className="border px-2 py-1 text-sm hover:bg-white/10"
+                className="border border-gray-300 px-2 py-1 text-sm hover:bg-gray-100 text-gray-700 rounded"
                 onClick={() => doDelete(name)}
               >
                 Delete
+              </button>
+              <button
+                className="border border-gray-300 px-3 py-1 hover:bg-gray-100 text-gray-700 rounded"
+                onClick={downloadAll}
+                title="Download all files as neo-workspace.zip"
+              >
+                Download All
               </button>
             </div>
           </div>
         ))}
         {files.length === 0 && (
-          <div className="text-zinc-400 text-sm">No files yet.</div>
+          <div className="text-gray-400 text-sm">No files yet.</div>
         )}
       </div>
     </div>

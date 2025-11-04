@@ -11,9 +11,14 @@ export default function ConsolePanel() {
 
   //subscribe to append events
   React.useEffect(() => {
-    const unsub = subscribeConsole((line) => {
+    const unsub = subscribeConsole((msg) => {
       if (!live) return;
-      setLines((prev) => [...prev, line]);
+      if (typeof msg === "object" && (msg as any).__clear__) {
+        setLines([]);
+        return;
+      }
+      if (!live) return;
+      setLines((prev) => [...prev, String(msg)]);
     });
     return () => {
       unsub();
@@ -32,7 +37,7 @@ export default function ConsolePanel() {
     return (
       <button
         onClick={() => collapseConsole(false)}
-        className="fixed bottom-4 left-4 rounded-full border px-3 py-1 text-sm bg-black/50 text-white"
+        className="fixed bottom-4 left-4 rounded-full border border-violet-600 px-3 py-1 text-sm bg-violet-600 text-white hover:bg-violet-700"
       >
         Console
       </button>
@@ -47,14 +52,14 @@ export default function ConsolePanel() {
   };
 
   return (
-    <div className="border-t">
+    <div className="border-t border-gray-200 bg-white">
       {/* header */}
-      <div className="flex items-center justify-between px-3 py-2">
-        <div className="font-medium">Console</div>
+      <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200">
+        <div className="font-medium text-gray-700">Console</div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setLive((v) => !v)}
-            className="rounded border px-3 py-1 text-sm hover:bg-zinc-100"
+            className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
             title="Toggle live append & autoscroll"
           >
             {live ? "Live" : "Paused"}
@@ -62,21 +67,21 @@ export default function ConsolePanel() {
           {/* Filter placeholder for later */}
           <button
             onClick={handleCopy}
-            className="rounded border px-3 py-1 text-sm hover:bg-zinc-100"
+            className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
             title="Copy all"
           >
             Copy
           </button>
           <button
             onClick={handleClear}
-            className="rounded border px-3 py-1 text-sm hover:bg-zinc-100"
+            className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
             title="Clear"
           >
             Clear
           </button>
           <button
             onClick={() => collapseConsole(true)}
-            className="rounded border px-3 py-1 text-sm hover:bg-zinc-100"
+            className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
             title="Collapse console"
           >
             Hide
@@ -87,13 +92,17 @@ export default function ConsolePanel() {
       {/* body */}
       <div
         ref={scrollerRef}
-        className="h-[22vh] overflow-auto px-3 pb-3 font-mono text-sm"
+        className="h-[22vh] overflow-auto px-3 pb-3 font-mono text-sm bg-white text-gray-900"
         style={{ whiteSpace: "pre-wrap" }}
       >
         {lines.length === 0 ? (
-          <div className="text-zinc-500">Console output will appear here…</div>
+          <div className="text-gray-400">Console output will appear here…</div>
         ) : (
-          lines.map((ln, i) => <div key={i}>{ln}</div>)
+          lines.map((ln, i) => (
+            <div key={i} className="text-gray-900">
+              {ln}
+            </div>
+          ))
         )}
       </div>
     </div>

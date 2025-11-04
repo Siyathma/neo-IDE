@@ -20,7 +20,7 @@ function saveMap(map: FileMap){
 
 function sanitizePyName(name: string){
     let n = (name || '').trim();
-    if (!n.toLowerCase().endsWith('.pY')) n+='.py';
+    if (!n.toLowerCase().endsWith('.py')) n+='.py';
     return n.replace(/[\\/:*?"<>|]/g, '_');;
 }
 

@@ -1,19 +1,200 @@
-'use client';
+"use client";
+import React from "react";
+// fix this path/name to match your actual file:
+import SnippetCard, { Snippet } from "@/components/Snippets/SnippetCard";
+
+// 1) top-level categories (the screen you showed)
+const CATEGORIES = [
+  {
+    id: "variables",
+    title: "Variables",
+    subtitle: "Keep track of data that changes",
+    icon: "α",
+  },
+  {
+    id: "display",
+    title: "Display",
+    subtitle: "The micro:bit's LED display…",
+    icon: "☗",
+  },
+  {
+    id: "buttons",
+    title: "Buttons",
+    subtitle: "Use button inputs in your code",
+    icon: "🖱",
+  },
+  {
+    id: "loops",
+    title: "Loops",
+    subtitle: "Count and repeat sets of…",
+    icon: "↻",
+  },
+  {
+    id: "logic",
+    title: "Logic",
+    subtitle: "Making decisions in code",
+    icon: "⬇",
+  },
+  {
+    id: "accelerometer",
+    title: "Accelerometer",
+    subtitle: "Detect gestures and movement",
+    icon: "↺",
+  },
+  {
+    id: "comments",
+    title: "Comments",
+    subtitle: "Explain your Python code",
+    icon: "#",
+  },
+] as const;
+
+// 2) snippets per category (second screen)
+const SNIPPETS_BY_CATEGORY: Record<string, Snippet[]> = {
+  variables: [
+    {
+      id: "var-basic",
+      title: "Basic variable",
+      description: "Declare and print",
+      code: "score = 0\nprint(score)\n",
+    },
+    {
+      id: "var-update",
+      title: "Update variable",
+      description: "Change the value",
+      code: "count = 0\ncount = count + 1\nprint(count)\n",
+    },
+  ],
+  display: [
+    {
+      id: "display-text",
+      title: "Show text",
+      description: "Scroll a message",
+      code: "from microbit import display\n\ndisplay.scroll('Hello')\n",
+    },
+    {
+      id: "display-icon",
+      title: "Show icon",
+      description: "Show built-in heart",
+      code: "from microbit import display, Image\n\ndisplay.show(Image.HEART)\n",
+    },
+  ],
+  buttons: [
+    {
+      id: "btn-a",
+      title: "Button A pressed",
+      description: "Check button A",
+      code: "from microbit import button_a\n\nif button_a.is_pressed():\n    print('A pressed')\n",
+    },
+  ],
+  loops: [
+    {
+      id: "loop-for",
+      title: "For loop",
+      description: "Repeat 5 times",
+      code: "for i in range(5):\n    print(i)\n",
+    },
+    {
+      id: "loop-while",
+      title: "While loop",
+      description: "Repeat until condition",
+      code: "i = 0\nwhile i < 5:\n    print(i)\n    i += 1\n",
+    },
+  ],
+  logic: [
+    {
+      id: "if-else",
+      title: "If / else",
+      description: "Branching logic",
+      code: "x = 10\nif x > 5:\n    print('big')\nelse:\n    print('small')\n",
+    },
+  ],
+  accelerometer: [
+    {
+      id: "accel-x",
+      title: "Read X axis",
+      description: "Get tilt on X",
+      code: "from microbit import accelerometer\n\nx = accelerometer.get_x()\nprint(x)\n",
+    },
+  ],
+  comments: [
+    {
+      id: "comment-line",
+      title: "Comment line",
+      description: "Explain your code",
+      code: "# This is a comment\nprint('Hello')\n",
+    },
+  ],
+};
 
 export default function ReferencePanel() {
+  // view: list = categories, detail = snippets in a category
+  const [view, setView] = React.useState<"list" | "detail">("list");
+  const [activeCat, setActiveCat] = React.useState<string | null>(null);
+
+  const handleOpenCategory = (id: string) => {
+    setActiveCat(id);
+    setView("detail");
+  };
+
+  const handleBack = () => {
+    setView("list");
+    setActiveCat(null);
+  };
+
+  // -------------- LIST VIEW (your screenshot) --------------
+  if (view === "list") {
     return (
-        <div className="space-y-2">
-      <div className="font-medium">Topics</div>
-      <ul className="list-disc pl-5 space-y-1">
-        <li>Variables</li>
-        <li>Loops</li>
-        <li>Logic</li>
-        <li>Display</li>
-        <li>Buttons</li>
-      </ul>
-      <p className="text-xs text-zinc-400">
-        (We'll replace this with rich snippets & examples.)
-      </p>
+      <div className="space-y-3">
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => handleOpenCategory(cat.id)}
+            className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-4 text-left hover:bg-white/5 border-b border-white/5"
+          >
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-lg bg-white/10 flex items-center justify-center text-lg">
+                {cat.icon}
+              </div>
+              <div>
+                <div className="font-semibold text-white">{cat.title}</div>
+                <div className="text-xs text-zinc-300">{cat.subtitle}</div>
+              </div>
+            </div>
+            <span className="text-xl text-zinc-300">→</span>
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  // -------------- DETAIL VIEW (snippets) --------------
+  const snippets = activeCat ? SNIPPETS_BY_CATEGORY[activeCat] || [] : [];
+
+  return (
+    <div className="space-y-3">
+      <button
+        onClick={handleBack}
+        className="text-sm text-zinc-200 hover:underline"
+      >
+        ← Reference
+      </button>
+
+      {activeCat && (
+        <div className="text-sm text-zinc-300">
+          {CATEGORIES.find((c) => c.id === activeCat)?.title}
+        </div>
+      )}
+
+      {snippets.length === 0 && (
+        <div className="text-xs text-zinc-400">
+          No snippets for this category yet.
+        </div>
+      )}
+
+      {snippets.map((s) => (
+        <SnippetCard key={s.id} snippet={s} />
+      ))}
     </div>
-    )
+  );
 }

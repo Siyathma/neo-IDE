@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
-import { readFile } from "@/lib/files";
+import { readFile, writeFile } from "@/lib/files";
+import { startRun, stopRun, isRunning as getRunning } from "@/lib/executor";
 
 const DEFAULT_CODE = 'print("Hello Neo!")\n';
 
@@ -80,6 +81,17 @@ export function EditorStateProvider({
     markDirty(false);
   }, []);
 
+
+  // autosave every 5s while dirty
+React.useEffect(() => {
+    if (!dirty) return;
+    const id = setInterval(() => {
+      writeFile(fileName, code ?? "");
+      markDirty(false);
+    }, 5000);
+    return () => clearInterval(id);
+  }, [dirty, fileName, code]);
+
   React.useEffect(() => {
     if (typeof window !== "undefined") {
       window.localStorage.setItem("neo:fontSize", String(fontSize));
@@ -96,6 +108,15 @@ export function EditorStateProvider({
   const openProject = () => {
     //wire to project pages later
     console.log("open project clicked");
+  };
+
+  const handleRunToggle = () => {
+    if (!getRunning()) {
+      setRunning(true);
+      startRun(code ?? "", fileName, () => setRunning(false));
+    } else {
+      stopRun(() => setRunning(false));
+    }
   };
 
   const value: Ctx = {
