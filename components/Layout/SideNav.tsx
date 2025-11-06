@@ -12,7 +12,8 @@ const items: { key: Tab; label: string; icon: string }[] = [
 ];
 
 export default function SideNav() {
-  const { sidebarTab, setSidebarTab, setSidebarOpen } = useEditorState();
+  const { sidebarTab, setSidebarTab, sidebarOpen, setSidebarOpen } =
+    useEditorState();
 
   const openTab = (t: Tab) => {
     setSidebarTab(t);
@@ -21,7 +22,9 @@ export default function SideNav() {
 
   return (
     <nav
-      className="flex h-full w-[72px] flex-col items-center gap-2 rounded-lg bg-gradient-to-b from-[#cde4ff] to-[#cde4ff]-400 py-3 border border-white shadow-lg "
+      className={
+        "absolute left-0 top-0 bottom-0 flex w-[100px] flex-col items-center justify-center bg-[#cde4ff] gap-2 rounded-lg overflow-hidden z-30 pl-2"
+      }
       aria-label="Sidebar"
     >
       {items.map((it) => {
@@ -30,54 +33,78 @@ export default function SideNav() {
           <button
             key={it.key}
             onClick={() => openTab(it.key)}
-            className={`relative flex h-12 w-12 flex-col items-center justify-center text-xs transition-all duration-300 ease-out overflow-visible
+            className={`relative flex flex-col items-center justify-center text-xs transition-all duration-300 ease-out bg-transparent
               ${
                 active
-                  ? "bg-white shadow-lg shadow-purple-200/50"
-                  : "text-white/90 hover:bg-white/10 rounded-lg"
+                  ? "h-[56px] w-full"
+                  : "h-12 w-full text-white/90 hover:bg-white/10 rounded-lg"
+              }
+              ${
+                it.key === "reference" || it.key === "api"
+                  ? "-mt-2"
+                  : it.key === "project"
+                  ? "mt-84"
+                  : ""
               }`}
-            style={
-              active
-                ? {
-                    borderRadius: "12px",
-                    marginRight: "-10px",
-                    paddingRight: "10px",
-                    clipPath:
-                      'path("M0,12 Q0,0 12,0 H48 Q60,0 72,6 Q80,12 80,20 Q80,28 72,34 Q60,40 48,40 H12 Q0,40 0,28 Z")',
-                  }
-                : {}
-            }
             title={it.label}
           >
-            <div className={`text-base ${active ? "text-purple-600" : ""}`}>
+            {active && (
+              <div
+                className="absolute top-0 bottom-0 bg-[#F8F9FC] shadow-lg shadow-purple-200/50"
+                style={{
+                  left: "0px",
+                  width: "110px",
+                  clipPath:
+                    'path("M14 0 A14 14 0 0 0 6 14 L6 42 A14 14 0 0 0 14 56 L110 56 L110 0 Z")',
+                  borderRadius: "16px",
+                  zIndex: 0,
+                }}
+              />
+            )}
+            <div
+              className={`text-base relative ${
+                active ? "z-10 text-[#5a6470]" : ""
+              }`}
+            >
               {it.icon}
             </div>
             <div
-              className={`leading-none ${
-                active ? "text-purple-600 font-medium" : ""
+              className={`leading-none relative ${
+                active ? "z-10 text-800 text-[#5a6470] font-semibold" : ""
               }`}
             >
-              {it.label === "Reference"
-                ? "Ref"
-                : it.label === "Project"
-                ? "Proj"
-                : "API"}
+              {it.label}
             </div>
           </button>
         );
       })}
 
-      {/* spacer */}
-      <div className="flex-1" />
-
-      {/* Optional: explicit "open panel" button if you ever close it from elsewhere */}
-      <button
-        onClick={() => setSidebarOpen(true)}
-        className="mt-auto h-8 w-12 rounded-lg text-sm text-white hover:bg-white/10"
-        title="Open panel"
-      >
-        »
-      </button>
+      {/* Expand button - clipped to right edge when panel is collapsed */}
+      {!sidebarOpen && (
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="absolute right-0 top-2 px-3 py-1.5 bg-gray-100 border border-gray-200 border-l-0 flex items-center justify-center hover:bg-gray-200 transition-colors rounded-l-lg"
+          style={{ clipPath: "inset(0 -1px 0 0)" }}
+          title="Expand panel"
+        >
+          <svg
+            className="w-5 h-5 text-gray-800"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            viewBox="0 0 24 24"
+          >
+            {/* Vertical bar on left */}
+            <line x1="4" y1="4" x2="4" y2="20" strokeLinecap="round" />
+            {/* Right arrow pointing from the bar */}
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M8 12h8M12 8l4 4-4 4"
+            />
+          </svg>
+        </button>
+      )}
     </nav>
   );
 }

@@ -146,6 +146,10 @@ export default function ReferencePanel() {
   if (view === "list") {
     return (
       <div className="space-y-3">
+        <div>
+          <div className="text-lg font-semibold text-gray-700">Reference</div>
+        </div>
+
         {CATEGORIES.map((cat) => (
           <button
             key={cat.id}
@@ -157,7 +161,7 @@ export default function ReferencePanel() {
                 {cat.icon}
               </div>
               <div>
-                <div className="font-semibold text-white">{cat.title}</div>
+                <div className="font-semibold text-gray-700">{cat.title}</div>
                 <div className="text-xs text-zinc-300">{cat.subtitle}</div>
               </div>
             </div>

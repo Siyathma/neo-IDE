@@ -111,18 +111,12 @@ export default function TopBar() {
         {isRunning ? "⏹ Stop" : "▶ Run"}
       </button>
 
-      {/* save / open project buttons */}
+      {/* save button */}
       <button
         onClick={handleSave}
         className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
       >
         Save
-      </button>
-      <button
-        onClick={handleOpenProject}
-        className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
-      >
-        Open File
       </button>
 
       {/* quick export */}
