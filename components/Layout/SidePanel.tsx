@@ -30,6 +30,14 @@ export default function SidePanel() {
     }
   };
 
+  // Clear search when switching to project panel
+  React.useEffect(() => {
+    if (sidebarTab === "project") {
+      setSearchQuery("");
+      setIsSearchExpanded(false);
+    }
+  }, [sidebarTab]);
+
   // If collapsed, don't show anything
   if (!sidebarOpen) {
     return null;
@@ -40,39 +48,43 @@ export default function SidePanel() {
       className="h-full w-[340px] rounded-lg bg-[#F8F9FC] border-r-2 border-white z-10 ml-[100px] relative"
       aria-label={`${title} panel`}
     >
-      {/* header with search button */}
-      <div className="flex items-center gap-2 px-3 py-2 bg-[#F8F9FC]">
-        {isSearchExpanded ? (
-          <input
-            ref={searchInputRef}
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onBlur={handleSearchBlur}
-            placeholder="Search..."
-            className="flex-1 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
-            autoFocus
-          />
-        ) : (
-          <button
-            onClick={handleSearchClick}
-            className="w-8 h-8 rounded-full bg-[#C4B5FD] flex items-center justify-center hover:bg-[#A78BFA] transition-colors"
-            title="Search"
-          >
-            <svg
-              className="w-4 h-4 text-white"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+      {/* header with search button - only for reference and api panels */}
+      <div className="flex items-center gap-2 px-3 py-2 bg-[#F8F9FC] min-h-[42px]">
+        {(sidebarTab === "reference" || sidebarTab === "api") && (
+          <>
+            {isSearchExpanded ? (
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onBlur={handleSearchBlur}
+                placeholder="Search..."
+                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                autoFocus
               />
-            </svg>
-          </button>
+            ) : (
+              <button
+                onClick={handleSearchClick}
+                className="w-8 h-8 rounded-full bg-[#C4B5FD] flex items-center justify-center hover:bg-[#A78BFA] transition-colors"
+                title="Search"
+              >
+                <svg
+                  className="w-4 h-4 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </button>
+            )}
+          </>
         )}
       </div>
 
@@ -103,12 +115,16 @@ export default function SidePanel() {
 
       {/* body */}
       <div
-        className={`h-[calc(100%-50px)] ${
-          sidebarTab === "project" ? "flex flex-col p-3" : "overflow-auto p-3"
+        className={`${
+          sidebarTab === "project"
+            ? "h-[calc(100%-50px)] flex flex-col p-3"
+            : "h-[calc(100%-50px)] overflow-auto p-3"
         } text-sm`}
       >
-        {sidebarTab === "reference" && <ReferencePanel />}
-        {sidebarTab === "api" && <ApiPanel />}
+        {sidebarTab === "reference" && (
+          <ReferencePanel searchQuery={searchQuery} />
+        )}
+        {sidebarTab === "api" && <ApiPanel searchQuery={searchQuery} />}
         {sidebarTab === "project" && <FilesPanel />}
       </div>
     </aside>

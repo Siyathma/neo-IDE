@@ -127,7 +127,11 @@ const SNIPPETS_BY_CATEGORY: Record<string, Snippet[]> = {
   ],
 };
 
-export default function ReferencePanel() {
+export default function ReferencePanel({
+  searchQuery = "",
+}: {
+  searchQuery?: string;
+}) {
   // view: list = categories, detail = snippets in a category
   const [view, setView] = React.useState<"list" | "detail">("list");
   const [activeCat, setActiveCat] = React.useState<string | null>(null);
@@ -142,15 +146,38 @@ export default function ReferencePanel() {
     setActiveCat(null);
   };
 
+  // Filter function
+  const matchesSearch = (text: string) => {
+    if (!searchQuery) return true;
+    return text.toLowerCase().includes(searchQuery.toLowerCase());
+  };
+
   // -------------- LIST VIEW (your screenshot) --------------
   if (view === "list") {
+    const filteredCategories = CATEGORIES.filter(
+      (cat) =>
+        matchesSearch(cat.title) ||
+        (cat.subtitle && matchesSearch(cat.subtitle)) ||
+        (SNIPPETS_BY_CATEGORY[cat.id] || []).some(
+          (snip) =>
+            matchesSearch(snip.title) ||
+            (snip.description && matchesSearch(snip.description))
+        )
+    );
+
     return (
       <div className="space-y-3">
         <div>
           <div className="text-lg font-semibold text-gray-700">Reference</div>
         </div>
 
-        {CATEGORIES.map((cat) => (
+        {filteredCategories.length === 0 && searchQuery && (
+          <div className="text-xs text-gray-500">
+            No results found for "{searchQuery}"
+          </div>
+        )}
+
+        {filteredCategories.map((cat) => (
           <button
             key={cat.id}
             onClick={() => handleOpenCategory(cat.id)}
@@ -173,7 +200,13 @@ export default function ReferencePanel() {
   }
 
   // -------------- DETAIL VIEW (snippets) --------------
-  const snippets = activeCat ? SNIPPETS_BY_CATEGORY[activeCat] || [] : [];
+  const allSnippets = activeCat ? SNIPPETS_BY_CATEGORY[activeCat] || [] : [];
+  const filteredSnippets = allSnippets.filter(
+    (snip) =>
+      !searchQuery ||
+      matchesSearch(snip.title) ||
+      (snip.description && matchesSearch(snip.description))
+  );
 
   return (
     <div className="space-y-3">
@@ -197,13 +230,19 @@ export default function ReferencePanel() {
         </div>
       )}
 
-      {snippets.length === 0 && (
+      {filteredSnippets.length === 0 && !searchQuery && (
         <div className="text-xs text-gray-500">
           No snippets for this category yet.
         </div>
       )}
 
-      {snippets.map((s) => (
+      {filteredSnippets.length === 0 && searchQuery && (
+        <div className="text-xs text-gray-500">
+          No snippets found for "{searchQuery}"
+        </div>
+      )}
+
+      {filteredSnippets.map((s) => (
         <SnippetCard key={s.id} snippet={s} />
       ))}
     </div>

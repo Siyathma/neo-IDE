@@ -85,7 +85,11 @@ const API_MODULES: ApiModule[] = [
   },
 ];
 
-export default function ApiPanel() {
+export default function ApiPanel({
+  searchQuery = "",
+}: {
+  searchQuery?: string;
+}) {
   const [view, setView] = React.useState<"list" | "detail">("list");
   const [activeId, setActiveId] = React.useState<string | null>(null);
 
@@ -99,8 +103,25 @@ export default function ApiPanel() {
     setActiveId(null);
   };
 
+  // Filter function
+  const matchesSearch = (text: string) => {
+    if (!searchQuery) return true;
+    return text.toLowerCase().includes(searchQuery.toLowerCase());
+  };
+
   // LIST VIEW (what you had, but prettier and clickable)
   if (view === "list") {
+    const filteredModules = API_MODULES.filter(
+      (mod) =>
+        matchesSearch(mod.title) ||
+        (mod.subtitle && matchesSearch(mod.subtitle)) ||
+        mod.snippets.some(
+          (snip) =>
+            matchesSearch(snip.title) ||
+            (snip.description && matchesSearch(snip.description))
+        )
+    );
+
     return (
       <div className="space-y-3">
         <div>
@@ -110,7 +131,13 @@ export default function ApiPanel() {
           </div>
         </div>
 
-        {API_MODULES.map((mod) => (
+        {filteredModules.length === 0 && searchQuery && (
+          <div className="text-xs text-gray-500">
+            No results found for "{searchQuery}"
+          </div>
+        )}
+
+        {filteredModules.map((mod) => (
           <button
             key={mod.id}
             onClick={() => openModule(mod.id)}
@@ -168,7 +195,14 @@ export default function ApiPanel() {
       </div>
 
       <div className="space-y-2">
-        {mod.snippets.map((snip, idx) => (
+        {mod.snippets
+          .filter(
+            (snip) =>
+              !searchQuery ||
+              matchesSearch(snip.title) ||
+              (snip.description && matchesSearch(snip.description))
+          )
+          .map((snip, idx) => (
           <div
             key={idx}
             className="rounded border border-gray-200 p-3 hover:bg-gray-50"
@@ -204,6 +238,16 @@ export default function ApiPanel() {
             </pre>
           </div>
         ))}
+        {mod.snippets.filter(
+          (snip) =>
+            !searchQuery ||
+            matchesSearch(snip.title) ||
+            (snip.description && matchesSearch(snip.description))
+        ).length === 0 && searchQuery && (
+          <div className="text-xs text-gray-500">
+            No snippets found for "{searchQuery}"
+          </div>
+        )}
       </div>
     </div>
   );
