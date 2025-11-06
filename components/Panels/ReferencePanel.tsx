@@ -154,7 +154,7 @@ export default function ReferencePanel() {
           <button
             key={cat.id}
             onClick={() => handleOpenCategory(cat.id)}
-            className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-4 text-left hover:bg-white/5 border-b border-white/5"
+            className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-4 text-left hover:bg-gray-50 border-b border-gray-200"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-lg bg-white/10 flex items-center justify-center text-lg">
@@ -162,10 +162,10 @@ export default function ReferencePanel() {
               </div>
               <div>
                 <div className="font-semibold text-gray-700">{cat.title}</div>
-                <div className="text-xs text-zinc-300">{cat.subtitle}</div>
+                <div className="text-xs text-gray-500">{cat.subtitle}</div>
               </div>
             </div>
-            <span className="text-xl text-zinc-300">→</span>
+            <span className="text-xl text-gray-400">→</span>
           </button>
         ))}
       </div>
@@ -179,19 +179,26 @@ export default function ReferencePanel() {
     <div className="space-y-3">
       <button
         onClick={handleBack}
-        className="text-sm text-zinc-200 hover:underline"
+        className="text-sm text-gray-600 hover:underline"
       >
         ← Reference
       </button>
 
       {activeCat && (
-        <div className="text-sm text-zinc-300">
-          {CATEGORIES.find((c) => c.id === activeCat)?.title}
+        <div>
+          <div className="text-lg font-semibold text-gray-700">
+            {CATEGORIES.find((c) => c.id === activeCat)?.title}
+          </div>
+          {CATEGORIES.find((c) => c.id === activeCat)?.subtitle && (
+            <div className="text-xs text-gray-500">
+              {CATEGORIES.find((c) => c.id === activeCat)?.subtitle}
+            </div>
+          )}
         </div>
       )}
 
       {snippets.length === 0 && (
-        <div className="text-xs text-zinc-400">
+        <div className="text-xs text-gray-500">
           No snippets for this category yet.
         </div>
       )}

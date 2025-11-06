@@ -79,7 +79,7 @@ export default function SidePanel() {
       {/* Collapse button - clipped to right edge with open right corners */}
       <button
         onClick={() => setSidebarOpen(false)}
-        className="absolute right-0 top-2 px-3 py-1.5 bg-gray-100 border border-gray-200 border-l-0 flex items-center justify-center hover:bg-gray-200 transition-colors rounded-l-lg"
+        className="absolute right-0 top-2 px-3 py-1.5 bg-white border border-gray-200 border-l-0 flex items-center justify-center hover:bg-gray-200 transition-colors rounded-l-lg"
         style={{ clipPath: "inset(0 -1px 0 0)" }}
         title="Collapse panel"
       >

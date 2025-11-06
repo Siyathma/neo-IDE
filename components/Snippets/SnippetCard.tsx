@@ -22,17 +22,10 @@ export default function SnippetCard({ snippet }: { snippet: Snippet }) {
       }}
       title="Drag this onto the editor"
     >
-      <div className="font-medium text-gray-700">{snippet.title}</div>
-      {snippet.description && (
-        <div className="text-xs text-gray-500 mt-1">{snippet.description}</div>
-      )}
-      <div className="mt-2 text-[11px] font-mono text-gray-600 line-clamp-2">
-        {snippet.code}
-      </div>
-      {/* Optional fallback button for keyboard users */}
-      <div className="mt-2">
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="font-medium text-gray-700">{snippet.title}</div>
         <button
-          className="border border-gray-300 px-2 py-1 text-xs hover:bg-gray-100 text-gray-700 rounded"
+          className="border border-gray-300 px-2 py-1 text-xs rounded hover:bg-gray-100 text-gray-700"
           onClick={() => {
             // fire a custom event so MonacoEditor can handle insertion
             window.dispatchEvent(
@@ -43,6 +36,12 @@ export default function SnippetCard({ snippet }: { snippet: Snippet }) {
           Insert
         </button>
       </div>
+      {snippet.description && (
+        <div className="text-xs text-gray-500 mb-2">{snippet.description}</div>
+      )}
+      <pre className="bg-gray-100 rounded p-2 text-xs overflow-auto text-gray-900">
+        {snippet.code}
+      </pre>
     </div>
   );
 }
