@@ -13,7 +13,7 @@ export type Snippet = {
 export default function SnippetCard({ snippet }: { snippet: Snippet }) {
   return (
     <div
-      className="rounded border border-gray-200 p-3 hover:bg-gray-50 cursor-grab active:cursor-grabbing bg-white"
+      className="rounded-lg border border-gray-200 p-3 hover:bg-gray-50 cursor-grab active:cursor-grabbing bg-white shadow-sm transition-all"
       draggable
       onDragStart={(e) => {
         e.dataTransfer.setData("application/x-neo-snippet", snippet.code);
@@ -25,7 +25,7 @@ export default function SnippetCard({ snippet }: { snippet: Snippet }) {
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="font-medium text-gray-700">{snippet.title}</div>
         <button
-          className="border border-gray-300 px-2 py-1 text-xs rounded hover:bg-gray-100 text-gray-700"
+          className="border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium rounded-lg hover:bg-gray-50 text-gray-700 transition-all shadow-sm hover:shadow"
           onClick={() => {
             // fire a custom event so MonacoEditor can handle insertion
             window.dispatchEvent(
@@ -39,7 +39,7 @@ export default function SnippetCard({ snippet }: { snippet: Snippet }) {
       {snippet.description && (
         <div className="text-xs text-gray-500 mb-2">{snippet.description}</div>
       )}
-      <pre className="bg-gray-100 rounded p-2 text-xs overflow-auto text-gray-900">
+      <pre className="bg-gray-100 rounded-lg p-2.5 text-xs overflow-auto text-gray-900 shadow-sm">
         {snippet.code}
       </pre>
     </div>

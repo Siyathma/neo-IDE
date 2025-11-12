@@ -178,10 +178,10 @@ export default function ReferencePanel({
         )}
 
         {filteredCategories.map((cat) => (
-          <button
+          <div
             key={cat.id}
             onClick={() => handleOpenCategory(cat.id)}
-            className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-4 text-left hover:bg-gray-50 border-b border-gray-200"
+            className="flex w-full items-center justify-between gap-3 px-3 py-4 text-left hover:bg-gray-100/50 border-b border-gray-200 cursor-pointer transition-colors duration-150"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-lg bg-white/10 flex items-center justify-center text-lg">
@@ -193,7 +193,7 @@ export default function ReferencePanel({
               </div>
             </div>
             <span className="text-xl text-gray-400">→</span>
-          </button>
+          </div>
         ))}
       </div>
     );

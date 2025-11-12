@@ -136,22 +136,22 @@ export default function FilesPanel() {
 
   return (
     <div className="flex flex-col flex-1 min-h-0">
-      <div className="space-y-3 flex-shrink-0">
+      <div className="space-y-3 shrink-0">
         {/* Create / Import */}
         <div className="flex gap-2">
           <input
-            className="w-full border border-gray-300 bg-white px-2 py-1 rounded text-gray-700 placeholder-gray-400"
+            className="w-full border border-gray-200 bg-white px-3 py-1.5 rounded-lg text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-purple-300 shadow-sm transition-all"
             placeholder="New file name (e.g., utils.py)"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
           />
           <button
-            className="border border-gray-300 px-3 py-1 hover:bg-gray-50 text-gray-700 rounded"
+            className="border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg transition-all shadow-sm hover:shadow"
             onClick={() => createFile(newName)}
           >
             New
           </button>
-          <label className="cursor-pointer border border-gray-300 px-3 py-1 hover:bg-gray-50 text-gray-700 rounded">
+          <label className="cursor-pointer border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg transition-all shadow-sm hover:shadow">
             Import
             <input
               type="file"
@@ -173,7 +173,7 @@ export default function FilesPanel() {
         {files.map((name) => (
           <div
             key={name}
-            className="flex items-center justify-between rounded border border-gray-200 px-3 py-2 bg-white hover:bg-gray-50 relative"
+            className="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2.5 bg-white hover:bg-gray-50 relative shadow-sm transition-all"
           >
             <div>
               <div
@@ -186,14 +186,14 @@ export default function FilesPanel() {
             </div>
             <div className="flex gap-2 items-center">
               <button
-                className="border border-gray-300 px-2 py-1 text-sm hover:bg-gray-100 text-gray-700 rounded"
+                className="border border-gray-200 bg-white px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg transition-all shadow-sm hover:shadow"
                 onClick={() => openFile(name)}
               >
                 Open
               </button>
               <div className="relative">
                 <button
-                  className="border border-gray-300 px-2 py-1 text-sm hover:bg-gray-100 text-gray-700 rounded flex items-center justify-center"
+                  className="border border-gray-200 bg-white px-2.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-lg flex items-center justify-center transition-all shadow-sm hover:shadow"
                   onClick={() => setOpenMenu(openMenu === name ? null : name)}
                   title="More options"
                 >
@@ -211,9 +211,9 @@ export default function FilesPanel() {
                       className="fixed inset-0 z-10"
                       onClick={() => setOpenMenu(null)}
                     />
-                    <div className="absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded shadow-lg z-20 min-w-[120px]">
+                    <div className="absolute right-0 top-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-20 min-w-[120px] overflow-hidden">
                       <button
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 text-gray-700 rounded-t"
+                        className="w-full text-left px-3 py-2 text-sm font-medium hover:bg-gray-50 text-gray-700 transition-colors"
                         onClick={() => {
                           doRename(name);
                           setOpenMenu(null);
@@ -222,7 +222,7 @@ export default function FilesPanel() {
                         Rename
                       </button>
                       <button
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 text-gray-700"
+                        className="w-full text-left px-3 py-2 text-sm font-medium hover:bg-gray-50 text-gray-700 transition-colors"
                         onClick={() => {
                           doExport(name);
                           setOpenMenu(null);
@@ -231,7 +231,7 @@ export default function FilesPanel() {
                         Export
                       </button>
                       <button
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 text-gray-700 rounded-b"
+                        className="w-full text-left px-3 py-2 text-sm font-medium hover:bg-red-50 text-red-700 transition-colors"
                         onClick={() => {
                           doDelete(name);
                           setOpenMenu(null);
@@ -252,9 +252,9 @@ export default function FilesPanel() {
       </div>
 
       {/* Download All button at the bottom */}
-      <div className="flex-shrink-0 pt-3 mt-3 border-t border-gray-200">
+      <div className="shrink-0 pt-3 mt-3 border-t border-gray-200">
         <button
-          className="w-full border border-gray-300 px-3 py-2 hover:bg-gray-100 text-gray-700 rounded"
+          className="w-full border border-gray-200 bg-white px-3 py-2.5 text-sm font-medium hover:bg-gray-50 text-gray-700 rounded-lg transition-all shadow-sm hover:shadow"
           onClick={downloadAll}
           title="Download all files as neo-workspace.zip"
         >

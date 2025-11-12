@@ -45,7 +45,7 @@ export default function SidePanel() {
 
   return (
     <aside
-      className="h-full w-[340px] rounded-lg bg-[#F8F9FC] border-r-2 border-white z-10 ml-[100px] relative"
+      className="h-full w-[340px] rounded-lg bg-[#F8F9FC] border-r-8 border-white z-10 ml-[100px] relative"
       aria-label={`${title} panel`}
     >
       {/* header with search button - only for reference and api panels */}
@@ -53,16 +53,34 @@ export default function SidePanel() {
         {(sidebarTab === "reference" || sidebarTab === "api") && (
           <>
             {isSearchExpanded ? (
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onBlur={handleSearchBlur}
-                placeholder="Search..."
-                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
-                autoFocus
-              />
+              <div
+                className="relative flex items-center"
+                style={{ width: "calc(100% - 60px)" }}
+              >
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onBlur={handleSearchBlur}
+                  placeholder="Search..."
+                  className="w-full pl-3 pr-9 py-1.5 rounded-lg border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  autoFocus
+                />
+                <svg
+                  className="absolute right-3 w-4 h-4 text-gray-400 pointer-events-none"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </div>
             ) : (
               <button
                 onClick={handleSearchClick}
@@ -91,7 +109,7 @@ export default function SidePanel() {
       {/* Collapse button - clipped to right edge with open right corners */}
       <button
         onClick={() => setSidebarOpen(false)}
-        className="absolute right-0 top-2 px-3 py-1.5 bg-white border border-gray-200 border-l-0 flex items-center justify-center hover:bg-gray-200 transition-colors rounded-l-lg"
+        className="absolute right-0 top-2 px-3 py-1.5 bg-white border border-white border-l-0 flex items-center justify-center hover:bg-gray-200 transition-colors rounded-l-lg"
         style={{ clipPath: "inset(0 -1px 0 0)" }}
         title="Collapse panel"
       >

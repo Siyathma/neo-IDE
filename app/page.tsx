@@ -16,21 +16,21 @@ function MainContent() {
   const { sidebarOpen } = useEditorState();
 
   return (
-    <div className="flex h-screen w-screen bg-white text-gray-900 relative">
+    <div className="flex h-screen w-screen bg-gray-50 text-gray-900 relative">
       {/* LEFT: fixed rail - positioned on top of SidePanel */}
       <SideNav />
       {/*LEFT PANEL: opens when a tab os selected */}
       <SidePanel />
       {/*CENTER: editor ( with TopBar and Console)*/}
       <div
-        className={`flex min-w-0 flex-1 flex-col ${
+        className={`flex min-w-0 flex-1 flex-col bg-white ${
           !sidebarOpen ? "ml-[100px]" : ""
         }`}
       >
         <TopBar />
 
         {/* EDITOR fills remaining verticle space above console*/}
-        <div className="min-h-0 flex-1 p-3">
+        <div className="min-h-0 flex-1 p-3 bg-gray-50/50">
           <MonacoEditor />
         </div>
         {/*CONSOLE fills bottom verticle space*/}

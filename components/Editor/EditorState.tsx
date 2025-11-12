@@ -14,6 +14,7 @@ type Ctx = {
   dirty: boolean;
   isSimulatorCollapsed: boolean;
   isConsoleCollapsed: boolean;
+  consoleHeight: number;
   code: string;
   activeProjectId: string | null;
   sidebarOpen: boolean;
@@ -38,6 +39,7 @@ type Ctx = {
 
   collapseSimulator: (b: boolean) => void;
   collapseConsole: (b: boolean) => void;
+  setConsoleHeight: (h: number) => void;
 
   openProject: () => void;
 
@@ -57,6 +59,11 @@ export function EditorStateProvider({
   const [dirty, setDirty] = React.useState<boolean>(false);
   const [isSimulatorCollapsed, collapseSimulator] = React.useState(false);
   const [isConsoleCollapsed, collapseConsole] = React.useState(false);
+  const [consoleHeight, setConsoleHeight] = React.useState<number>(() => {
+    if (typeof window === "undefined") return 22; // 22vh default
+    const saved = window.localStorage.getItem("neo:consoleHeight");
+    return saved ? Math.max(10, Math.min(80, Number(saved))) : 22; // clamp 10-80vh
+  });
   const [code, setCode] = React.useState<string | null>(null);
   const [activeProjectId, setActiveProjectId] = React.useState<string | null>(
     null
@@ -81,9 +88,8 @@ export function EditorStateProvider({
     markDirty(false);
   }, []);
 
-
   // autosave every 5s while dirty
-React.useEffect(() => {
+  React.useEffect(() => {
     if (!dirty) return;
     const id = setInterval(() => {
       writeFile(fileName, code ?? "");
@@ -97,6 +103,12 @@ React.useEffect(() => {
       window.localStorage.setItem("neo:fontSize", String(fontSize));
     }
   }, [fontSize]);
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("neo:consoleHeight", String(consoleHeight));
+    }
+  }, [consoleHeight]);
 
   const zoomIn = () => setFontSize((n) => Math.min(28, n + 1));
   const zoomOut = () => setFontSize((n) => Math.max(10, n - 1));
@@ -128,6 +140,7 @@ React.useEffect(() => {
     dirty,
     isSimulatorCollapsed,
     isConsoleCollapsed,
+    consoleHeight,
     activeProjectId,
     sidebarOpen,
     sidebarTab,
@@ -150,6 +163,7 @@ React.useEffect(() => {
 
     collapseSimulator,
     collapseConsole,
+    setConsoleHeight,
 
     openProject,
   };

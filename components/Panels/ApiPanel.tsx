@@ -138,10 +138,10 @@ export default function ApiPanel({
         )}
 
         {filteredModules.map((mod) => (
-          <button
+          <div
             key={mod.id}
             onClick={() => openModule(mod.id)}
-            className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-4 text-left hover:bg-gray-50 border-b border-gray-200"
+            className="flex w-full items-center justify-between gap-3 px-3 py-4 text-left hover:bg-gray-100/50 border-b border-gray-200 cursor-pointer transition-colors duration-150"
           >
             <div>
               <div className="font-semibold text-gray-700">{mod.title}</div>
@@ -150,7 +150,7 @@ export default function ApiPanel({
               )}
             </div>
             <span className="text-xl text-gray-400">→</span>
-          </button>
+          </div>
         ))}
 
         <p className="text-xs text-gray-400">
@@ -203,51 +203,52 @@ export default function ApiPanel({
               (snip.description && matchesSearch(snip.description))
           )
           .map((snip, idx) => (
-          <div
-            key={idx}
-            className="rounded border border-gray-200 p-3 hover:bg-gray-50"
-            draggable
-            onDragStart={(e) => {
-              e.dataTransfer.setData("application/x-neo-snippet", snip.code);
-              e.dataTransfer.setData("text/plain", snip.code);
-              e.dataTransfer.effectAllowed = "copy";
-            }}
-          >
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <div className="font-medium text-gray-700">{snip.title}</div>
-              <button
-                onClick={() =>
-                  window.dispatchEvent(
-                    new CustomEvent("neo:insertSnippet", {
-                      detail: snip.code,
-                    })
-                  )
-                }
-                className="border border-gray-300 px-2 py-1 text-xs rounded hover:bg-gray-100 text-gray-700"
-              >
-                Insert
-              </button>
-            </div>
-            {snip.description && (
-              <div className="text-xs text-gray-500 mb-2">
-                {snip.description}
+            <div
+              key={idx}
+              className="rounded border border-gray-200 p-3 hover:bg-gray-50"
+              draggable
+              onDragStart={(e) => {
+                e.dataTransfer.setData("application/x-neo-snippet", snip.code);
+                e.dataTransfer.setData("text/plain", snip.code);
+                e.dataTransfer.effectAllowed = "copy";
+              }}
+            >
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="font-medium text-gray-700">{snip.title}</div>
+                <button
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("neo:insertSnippet", {
+                        detail: snip.code,
+                      })
+                    )
+                  }
+                  className="border border-gray-300 px-2 py-1 text-xs rounded hover:bg-gray-100 text-gray-700"
+                >
+                  Insert
+                </button>
               </div>
-            )}
-            <pre className="bg-gray-100 rounded p-2 text-xs overflow-auto text-gray-900">
-              {snip.code}
-            </pre>
-          </div>
-        ))}
+              {snip.description && (
+                <div className="text-xs text-gray-500 mb-2">
+                  {snip.description}
+                </div>
+              )}
+              <pre className="bg-gray-100 rounded p-2 text-xs overflow-auto text-gray-900">
+                {snip.code}
+              </pre>
+            </div>
+          ))}
         {mod.snippets.filter(
           (snip) =>
             !searchQuery ||
             matchesSearch(snip.title) ||
             (snip.description && matchesSearch(snip.description))
-        ).length === 0 && searchQuery && (
-          <div className="text-xs text-gray-500">
-            No snippets found for "{searchQuery}"
-          </div>
-        )}
+        ).length === 0 &&
+          searchQuery && (
+            <div className="text-xs text-gray-500">
+              No snippets found for "{searchQuery}"
+            </div>
+          )}
       </div>
     </div>
   );

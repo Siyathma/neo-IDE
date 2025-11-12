@@ -5,10 +5,10 @@ import { useEditorState } from "@/components/Editor/EditorState";
 
 type Tab = "reference" | "api" | "project";
 
-const items: { key: Tab; label: string; icon: string }[] = [
-  { key: "reference", label: "Reference", icon: "📖" },
-  { key: "api", label: "API", icon: "🧩" },
-  { key: "project", label: "Project", icon: "💼" },
+const items: { key: Tab; label: string; iconPath: string }[] = [
+  { key: "reference", label: "Reference", iconPath: "/reference.svg" },
+  { key: "api", label: "API", iconPath: "/api.svg" },
+  { key: "project", label: "Project", iconPath: "/project.svg" },
 ];
 
 export default function SideNav() {
@@ -23,7 +23,7 @@ export default function SideNav() {
   return (
     <nav
       className={
-        "absolute left-0 top-0 bottom-0 flex w-[100px] flex-col items-center justify-center bg-[#cde4ff] gap-2 rounded-lg overflow-hidden z-30 pl-2"
+        "absolute left-0 top-0 bottom-0 flex w-[100px] flex-col items-center justify-center bg-[#cde4ff] gap-4 rounded-lg overflow-hidden z-30 pl-2"
       }
       aria-label="Sidebar"
     >
@@ -33,11 +33,11 @@ export default function SideNav() {
           <button
             key={it.key}
             onClick={() => openTab(it.key)}
-            className={`relative flex flex-col items-center justify-center text-xs transition-all duration-300 ease-out bg-transparent
+            className={`relative flex flex-col items-center justify-center text-xs transition-all duration-300 ease-out bg-transparent gap-1.5
               ${
                 active
                   ? "h-[56px] w-full"
-                  : "h-12 w-full text-white/90 hover:bg-white/10 rounded-lg"
+                  : "h-12 w-full hover:bg-[#b8d9ff] rounded-lg transition-colors duration-150"
               }
               ${
                 it.key === "reference" || it.key === "api"
@@ -62,15 +62,30 @@ export default function SideNav() {
               />
             )}
             <div
-              className={`text-base relative ${
-                active ? "z-10 text-[#5a6470]" : ""
+              className={`relative flex items-center justify-center ${
+                active ? "z-10" : ""
               }`}
             >
-              {it.icon}
+              <img
+                src={it.iconPath}
+                alt={it.label}
+                className={`w-6 h-6 ${
+                  active
+                    ? "opacity-100"
+                    : "opacity-100 brightness-0 saturate-100"
+                }`}
+                style={{
+                  filter: active
+                    ? "none"
+                    : "brightness(0) saturate(100%) invert(75%) sepia(20%) saturate(1500%) hue-rotate(190deg) brightness(95%) contrast(90%)",
+                }}
+              />
             </div>
             <div
               className={`leading-none relative ${
-                active ? "z-10 text-800 text-[#5a6470] font-semibold" : ""
+                active
+                  ? "z-10 text-[#5a6470] font-semibold"
+                  : "text-[#8bb0d9] font-medium"
               }`}
             >
               {it.label}
@@ -83,7 +98,7 @@ export default function SideNav() {
       {!sidebarOpen && (
         <button
           onClick={() => setSidebarOpen(true)}
-          className="absolute right-0 top-2 px-3 py-1.5 bg-gray-100 border border-gray-200 border-l-0 flex items-center justify-center hover:bg-gray-200 transition-colors rounded-l-lg"
+          className="absolute right-0 top-2 px-3 py-1.5 bg-white border border-white border-l-0 flex items-center justify-center hover:bg-gray-200 transition-colors rounded-l-lg"
           style={{ clipPath: "inset(0 -1px 0 0)" }}
           title="Expand panel"
         >

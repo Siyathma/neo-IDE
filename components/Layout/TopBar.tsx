@@ -89,16 +89,18 @@ export default function TopBar() {
   }, [code, zoomIn, zoomOut, zoomReset, toggleRun]);
 
   return (
-    <div className="flex items-center gap-3 border-b border-gray-200 bg-white px-3 py-2">
+    <div className="flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-2.5 shadow-sm">
       {/* project title + file name + dirty indicator */}
       <div className="flex items-center gap-2 mr-auto">
-        <div className="text-sm font-medium text-gray-700">{projectTitle}</div>
+        <div className="text-sm font-semibold text-gray-700">
+          {projectTitle}
+        </div>
         <span className="text-xs text-gray-400">•</span>
-        <div className="text-xs text-gray-600">{fileName}</div>
+        <div className="text-xs font-mono text-gray-600">{fileName}</div>
         {dirty && (
           <div
             title="Unsaved Changes"
-            className="ml-1 h-2 w-2 rounded-full bg-amber-500"
+            className="ml-1.5 h-2 w-2 rounded-full bg-amber-500 shadow-sm"
           />
         )}
       </div>
@@ -106,7 +108,11 @@ export default function TopBar() {
       {/* run/stop button */}
       <button
         onClick={handleRunToggle}
-        className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
+        className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-all shadow-sm hover:shadow ${
+          isRunning
+            ? "border-red-300 bg-red-50 text-red-700 hover:bg-red-100"
+            : "border-green-300 bg-green-50 text-green-700 hover:bg-green-100"
+        }`}
       >
         {isRunning ? "⏹ Stop" : "▶ Run"}
       </button>
@@ -114,7 +120,7 @@ export default function TopBar() {
       {/* save button */}
       <button
         onClick={handleSave}
-        className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
+        className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all shadow-sm hover:shadow"
       >
         Save
       </button>
@@ -122,34 +128,59 @@ export default function TopBar() {
       {/* quick export */}
       <button
         onClick={handleDownloadPy}
-        className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 text-gray-700"
+        className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all shadow-sm hover:shadow"
       >
         Export .py
       </button>
 
       {/* Zoom controls */}
-      <div className="ml-2 flex items-center gap-1">
-        <button
-          onClick={zoomOut}
-          title="Zoom out (Ctrl/⌘ -)"
-          className="rounded border border-gray-300 px-2 py-1 text-sm hover:bg-gray-50 text-gray-700"
-        >
-          −
-        </button>
-        <button
-          onClick={zoomIn}
-          title="Zoom in (Ctrl/⌘ +)"
-          className="rounded border border-gray-300 px-2 py-1 text-sm hover:bg-gray-50 text-gray-700"
-        >
-          +
-        </button>
-        <button
-          onClick={zoomReset}
-          title="Reset zoom (Ctrl/⌘ 0)"
-          className="rounded border border-gray-300 px-2 py-1 text-sm hover:bg-gray-50 text-gray-700"
-        >
-          100%
-        </button>
+      <div className="ml-2 flex items-center">
+        <div className="flex items-center bg-[#cde4ff] opacity-50 rounded-full overflow-hidden">
+          <button
+            onClick={zoomOut}
+            title="Zoom out (Ctrl/⌘ -)"
+            className="px-3 py-1.5 flex items-center justify-center hover:bg-[#bed8f6] transition-colors"
+          >
+            <svg
+              className="w-4 h-4 text-[#5291d9]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+          <div className="w-px h-6 bg-[#5291d9]"></div>
+          <button
+            onClick={zoomIn}
+            title="Zoom in (Ctrl/⌘ +)"
+            className="px-3 py-1.5 flex items-center justify-center hover:bg-[#bed8f6] transition-colors"
+          >
+            <svg
+              className="w-4 h-4 text-[#5291d9]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+          <div className="w-px h-6 bg-[#5291d9]"></div>
+          <button
+            onClick={zoomReset}
+            title="Reset zoom (Ctrl/⌘ 0)"
+            className="px-3 py-1.5 flex items-center justify-center hover:bg-[#bed8f6] transition-colors text-sm text-[#5291d9] font-medium"
+          >
+            100%
+          </button>
+        </div>
       </div>
     </div>
   );
